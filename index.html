@@ -2,35 +2,38 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>My Store | Beauty Store</title>
+<title>My Store | Beauty & Makeup</title>
+<meta name="description" content="Shop beauty and makeup essentials at My Store. Order directly on WhatsApp.">
 <style>
-:root{--ink:#28212a;--pink:#f6dce8;--rose:#a33c68;--cream:#fffaf7}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:var(--ink);background:var(--cream)}
-header{padding:24px 6%;background:linear-gradient(120deg,#f8e6ee,#fff8f2);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-h1{font-family:Georgia,serif;margin:0;font-size:34px}header p{margin:6px 0 0;color:#6d5963}
-nav a,.btn{color:white;background:var(--rose);padding:11px 17px;border-radius:22px;text-decoration:none;border:0;display:inline-block}
-.hero{text-align:center;padding:64px 18px 48px;background:#fdf0f5}.hero h2{font:40px Georgia,serif;margin:0 0 12px}.hero p{max-width:550px;margin:0 auto 22px;line-height:1.6}
-main{padding:34px 6%}.section-title{text-align:center;font:30px Georgia,serif;margin:8px 0 24px}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
-.product{background:white;border:1px solid #f0e3e8;border-radius:16px;overflow:hidden;box-shadow:0 5px 18px #5a2b3b0c}
-.product img{width:100%;height:190px;object-fit:cover;background:#f7e9ef}.product .body{padding:16px}.product h3{margin:0 0 8px}.muted{color:#766b70;line-height:1.5}.price{font-weight:bold;color:var(--rose);margin:12px 0}
-footer{text-align:center;padding:28px;background:#f7e8ee;color:#62545b}#empty{display:none;text-align:center;padding:30px;color:#766b70}
-</style></head>
+:root{--ink:#30252b;--rose:#a94f70;--pink:#f7e6ec;--cream:#fffaf8;--muted:#766970}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 6%;background:#fff;border-bottom:1px solid #f0e5e9;position:sticky;top:0;z-index:5}
+.logo{font: bold 30px Georgia,serif;color:var(--rose)}nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap}nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+.wa,.btn{display:inline-block;background:#218b58;color:white;text-decoration:none;padding:12px 19px;border-radius:28px;font-weight:700}
+.hero{padding:75px 8%;display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;background:linear-gradient(120deg,#f6dfe7,#fff5f1)}
+.eyebrow{color:var(--rose);font-weight:bold;letter-spacing:2px;font-size:12px}.hero h1{font:clamp(42px,6vw,68px) Georgia,serif;line-height:1.06;margin:14px 0}.hero p{font-size:17px;line-height:1.7;color:var(--muted);max-width:530px}.hero-art{min-height:310px;border-radius:26px;background:radial-gradient(circle at 50% 38%,#fff 0 14%,transparent 15%),linear-gradient(135deg,#d18ba1,#f7dce4 55%,#bd718c);display:grid;place-items:center;color:#fff;font:italic 34px Georgia,serif;text-align:center;padding:25px}
+.btn{background:var(--rose);margin-top:8px}.section{padding:50px 6%}.section h2{font:36px Georgia,serif;text-align:center;margin:0 0 12px}.sub{text-align:center;color:var(--muted);margin:0 auto 28px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.card{background:#fff;border:1px solid #f0e4e8;border-radius:18px;overflow:hidden;box-shadow:0 8px 25px #55303d0b}.visual{height:190px;display:grid;place-items:center;background:linear-gradient(135deg,#f7e3e9,#ead1d8);font-size:60px}.cardbody{padding:18px}.card h3{margin:0 0 8px;font:22px Georgia,serif}.card p{color:var(--muted);line-height:1.5;min-height:42px}.price{font-weight:bold;color:var(--rose);margin:12px 0}.card .wa{font-size:14px;padding:10px 16px}
+.about{background:#f9edf1;text-align:center}.about p{max-width:700px;margin:0 auto;color:var(--muted);line-height:1.7}
+.contact{text-align:center}.contact p{color:var(--muted)}
+footer{padding:30px 6%;background:#30252b;color:#fff;text-align:center}footer p{color:#e5d8dd;font-size:13px}
+@media(max-width:720px){header{padding:14px 5%}.logo{font-size:25px}nav{gap:10px}.hero{grid-template-columns:1fr;padding:48px 7%}.hero-art{min-height:200px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:470px){nav a:not(.wa){display:none}.grid{grid-template-columns:1fr}.section{padding:38px 5%}}
+</style>
+</head>
 <body>
-<header><div><h1>My Store</h1><p>Beauty Products Store</p></div><nav><a href="https://wa.me/923085273383">Order on WhatsApp</a></nav></header>
-<section class="hero"><h2>Beauty Products for Every You</h2><p>Discover beauty essentials and everyday favourites. Browse our products and order directly through WhatsApp.</p><a class="btn" href="#products">Shop Now</a></section>
-<main><h2 class="section-title" id="products">Beauty Products</h2><div class="products" id="productList"></div><div id="empty">Products will appear here when added from the Admin Portal.</div></main>
-<footer><strong>My Store</strong><br>For orders and enquiries: 0308 5273383</footer>
-<script>
-const KEY='myStoreProducts_v1';
-const defaults=[
-{id:'p1',name:'Everyday Lipstick',description:'A beautiful everyday makeup essential.',price:'Price on request',image:''},
-{id:'p2',name:'Beauty Essentials',description:'Your must-have beauty favourites.',price:'Price on request',image:''},
-{id:'p3',name:'Glow Collection',description:'Add a fresh glow to your beauty routine.',price:'Price on request',image:''}
-];
-function readProducts(){try{const v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:defaults}catch(e){return defaults}}
-function render(){const items=readProducts(),list=document.getElementById('productList');list.innerHTML='';document.getElementById('empty').style.display=items.length?'none':'block';
-items.forEach(p=>{const card=document.createElement('article');card.className='product';if(p.image){const img=document.createElement('img');img.src=p.image;img.alt=p.name;card.appendChild(img)}
-const body=document.createElement('div');body.className='body';const h=document.createElement('h3');h.textContent=p.name;const d=document.createElement('p');d.className='muted';d.textContent=p.description||'';const price=document.createElement('div');price.className='price';price.textContent=p.price||'Price on request';const a=document.createElement('a');a.className='btn';a.href='https://wa.me/923085273383?text='+encodeURIComponent('I want to order: '+p.name);a.textContent='Order Now';body.append(h,d,price,a);card.appendChild(body);list.appendChild(card)})}
-render();window.addEventListener('storage',render);
-</script></body></html>
+<header><div class="logo">My Store</div><nav><a href="#shop">Shop</a><a href="#about">About</a><a href="#contact">Contact</a><a class="wa" href="https://wa.me/923085273383?text=Hello%20My%20Store%2C%20I%20would%20like%20to%20know%20about%20your%20beauty%20products." target="_blank" rel="noopener">WhatsApp Order</a></nav></header>
+<main>
+<section class="hero"><div><div class="eyebrow">BEAUTY • MAKEUP • SELF-CARE</div><h1>Feel beautiful.<br>Every day.</h1><p>Discover your beauty favourites at My Store. Browse our collection and send your order directly to us on WhatsApp.</p><a class="btn" href="#shop">Explore Beauty Products</a></div><div class="hero-art">Your beauty story<br>starts here</div></section>
+<section class="section" id="shop"><h2>Beauty Collection</h2><p class="sub">Explore our beauty categories. Tap “Order on WhatsApp” to ask about a product or place an order.</p><div class="grid">
+<article class="card"><div class="visual">💄</div><div class="cardbody"><h3>Lipsticks & Lip Care</h3><p>Find your everyday shades and lip-care favourites.</p><div class="price">Price on request</div><a class="wa" target="_blank" rel="noopener" href="https://wa.me/923085273383?text=Hello%20My%20Store%2C%20I%20am%20interested%20in%20Lipsticks%20%26%20Lip%20Care.">Order on WhatsApp</a></div></article>
+<article class="card"><div class="visual">🧴</div><div class="cardbody"><h3>Skin Care</h3><p>Beauty essentials for your daily skin-care routine.</p><div class="price">Price on request</div><a class="wa" target="_blank" rel="noopener" href="https://wa.me/923085273383?text=Hello%20My%20Store%2C%20I%20am%20interested%20in%20Skin%20Care.">Order on WhatsApp</a></div></article>
+<article class="card"><div class="visual">🪞</div><div class="cardbody"><h3>Makeup Essentials</h3><p>Explore makeup must-haves for every occasion.</p><div class="price">Price on request</div><a class="wa" target="_blank" rel="noopener" href="https://wa.me/923085273383?text=Hello%20My%20Store%2C%20I%20am%20interested%20in%20Makeup%20Essentials.">Order on WhatsApp</a></div></article>
+<article class="card"><div class="visual">✨</div><div class="cardbody"><h3>Face & Glow</h3><p>Ask us about face products and glow favourites.</p><div class="price">Price on request</div><a class="wa" target="_blank" rel="noopener" href="https://wa.me/923085273383?text=Hello%20My%20Store%2C%20I%20am%20interested%20in%20Face%20%26%20Glow%20products.">Order on WhatsApp</a></div></article>
+<article class="card"><div class="visual">🧖‍♀️</div><div class="cardbody"><h3>Hair & Body Care</h3><p>Discover personal-care picks for your routine.</p><div class="price">Price on request</div><a class="wa" target="_blank" rel="noopener" href="https://wa.me/923085273383?text=Hello%20My%20Store%2C%20I%20am%20interested%20in%20Hair%20%26%20Body%20Care.">Order on WhatsApp</a></div></article>
+<article class="card"><div class="visual">🎀</div><div class="cardbody"><h3>Beauty Accessories</h3><p>Ask about accessories and beauty tools.</p><div class="price">Price on request</div><a class="wa" target="_blank" rel="noopener" href="https://wa.me/923085273383?text=Hello%20My%20Store%2C%20I%20am%20interested%20in%20Beauty%20Accessories.">Order on WhatsApp</a></div></article>
+</div></section>
+<section class="section about" id="about"><h2>Welcome to My Store</h2><p>Your online beauty destination for makeup, skin care and everyday beauty essentials. We make it easy to ask questions and place orders directly through WhatsApp.</p></section>
+<section class="section contact" id="contact"><h2>Need help choosing?</h2><p>Message us on WhatsApp for product details, availability and orders.</p><a class="wa" href="https://wa.me/923085273383?text=Hello%20My%20Store%2C%20I%20need%20help%20with%20an%20order." target="_blank" rel="noopener">Chat with My Store</a><p>WhatsApp: 0308 5273383</p></section>
+</main><footer><strong>My Store</strong><p>Beauty & Makeup Online Store</p><p>WhatsApp Orders: 0308 5273383</p></footer>
+</body></html>
